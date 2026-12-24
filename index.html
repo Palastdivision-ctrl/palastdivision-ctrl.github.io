@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palastdivision | Zenkai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Gelasio:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   EINSTELLUNG: Hier die ID deiner Google-Tabelle eintragen.
+   Steht in der Adresse der Tabelle zwischen /d/ und /edit
+   (siehe ANLEITUNG.md). Leer lassen = eingebaute Startdaten.
+   Die ID steht weiter unten im <script> bei SHEET_ID.
+   ===================================================================== */
+:root{
+  --bg:#141518; --bg2:#1b1c20; --card:#1f1f24; --line:#2e2c30;
+  --red:#7a1f2b; --red-d:#3a1219; --red-l:#c0414f;
+  --gold:#d9a35b; --gold-l:#ecc98e; --cream:#f2e4c6; --paper:#efe0bf;
+  --text:#e9e3d8; --muted:#a9a196; --ink:#2b1d16;
+  --serif:"Gelasio",Georgia,"Times New Roman",serif;
+  --sans:"Cabin",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scrollbar-color:#4a3a36 #141518;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#141518}
+::-webkit-scrollbar-thumb{background:#4a3a36;border-radius:6px;border:2px solid #141518}
+::-webkit-scrollbar-thumb:hover{background:#7a5a3a}
+html,body{overscroll-behavior:none;margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--gold-l)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--cream);margin:0;line-height:1.15}
+h1{font-size:clamp(2.2rem,5vw,3.4rem)}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem)}
+h3{font-size:1.35rem}
+p{margin:.6em 0}
+
+/* Kopfzeile */
+header.top{background:#101114;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header.top .wrap{display:flex;flex-direction:column;gap:14px;padding-top:20px}
+.brand-name{font-family:var(--serif);font-size:1.35rem;color:var(--cream);font-weight:600}
+.brand-sub{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{background:none;border:0;border-radius:0;cursor:pointer;font-family:inherit;color:var(--text);text-decoration:none;font-size:.88rem;padding:8px 10px 12px;border-bottom:2px solid transparent;white-space:nowrap;opacity:.85}
+nav.tabs button:hover{opacity:1;color:var(--gold-l)}
+nav.tabs button.active{border-bottom-color:var(--gold);color:var(--gold-l);opacity:1}
+
+/* Bereiche */
+.page{display:none}
+.page.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{background:radial-gradient(ellipse at 75% 40%,#5c1824 0%,var(--red-d) 55%,#1d0d11 100%);border-bottom:1px solid #4a2028;position:relative;overflow:hidden}
+.hero .wrap{padding-top:64px;padding-bottom:64px;position:relative;z-index:1}
+.hero p.lead{max-width:640px;color:#e6d8c6;font-size:1.05rem}
+.hero .kanji{position:absolute;right:4%;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:18rem;color:rgba(255,255,255,.04);line-height:1;pointer-events:none;user-select:none}
+.home-hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.home-hero .tag{font-family:var(--serif);color:var(--gold-l);font-size:1.5rem;margin:.2em 0 .6em}
+.rule{width:64px;height:2px;background:var(--gold);margin:18px 0}
+blockquote.motto{border-left:2px solid var(--gold);margin:22px 0 0;padding:4px 0 4px 18px;font-family:var(--serif);font-style:italic;color:var(--gold-l)}
+.palace svg{width:100%;height:auto;display:block}
+.palace .cap{text-align:center;font-size:.66rem;letter-spacing:.22em;color:var(--gold);margin-top:6px}
+
+section.block{padding:64px 0;border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin-top:22px}
+.pillar{border-top:1px solid var(--line);padding:20px 0}
+.pillar em{font-family:var(--serif);color:#e08a5f}
+.pillar p{color:var(--muted);font-size:.93rem}
+
+.paper{background:repeating-linear-gradient(0deg,var(--paper) 0 3px,#ead9b4 3px 4px);color:var(--ink)}
+.paper h2,.paper h3{color:var(--ink)}
+.paper .eyebrow{color:var(--red)}
+.oath{display:grid;grid-template-columns:110px 1fr;gap:28px;padding:64px 0}
+.seal{width:100px;height:100px;border-radius:50%;border:2px solid var(--red);display:grid;place-items:center;color:var(--red);font-family:var(--serif);font-size:2.6rem;box-shadow:0 0 0 6px rgba(122,31,43,.12)}
+.oath p{font-family:var(--serif);font-size:1.15rem;line-height:1.7}
+
+/* Karten */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.lead-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:16px 0 26px}
+.lead-card{background:linear-gradient(135deg,#2b161b,#1e1c21 70%);border:1px solid #3a2a2e;border-top:3px solid var(--gold);padding:24px 26px}
+.lead-card h3{font-size:1.9rem;font-weight:700;margin:6px 0 8px}
+.lead-card p{color:var(--muted);font-size:.9rem;margin:0}
+.cmd-cards{display:grid;gap:16px;margin:16px 0 0}
+.cmd-cards:empty{display:none}
+.cmd-card{position:relative;background:linear-gradient(135deg,#4a1a24,#2b161b 55%,#1e1c21);border:1px solid #5a3a32;border-top:3px solid var(--gold);padding:28px 30px;text-align:center;box-shadow:0 0 0 1px rgba(217,163,91,.08),0 10px 30px rgba(0,0,0,.35)}
+.cmd-card .eyebrow{justify-content:center}
+.cmd-card h3{font-size:2.4rem;font-weight:700;margin:6px 0 8px;color:var(--cream)}
+.cmd-card p{color:#e6d8c6;font-size:.95rem;margin:0 auto;max-width:620px}
+
+.dept{border:1px solid #3a2f2c;margin-bottom:18px;background:var(--bg2)}
+.dept-head{display:flex;align-items:center;gap:22px;padding:24px 26px;background:linear-gradient(100deg,#4a1520 0%,#2a1418 60%,#221a1d 100%);flex-wrap:wrap}
+.dept-nr{font-family:var(--serif);color:var(--gold);font-size:1.6rem;min-width:36px}
+.dept-title{flex:1;min-width:240px}
+.dept-title h3{font-size:1.5rem;margin-bottom:10px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{border-left:2px solid var(--gold);background:rgba(0,0,0,.28);border-top:1px solid #4a3a36;border-right:1px solid #4a3a36;border-bottom:1px solid #4a3a36;padding:5px 12px}
+.badge small{display:block;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.badge b{color:var(--gold-l);font-size:.95rem}
+.dept-meta{display:flex;align-items:center;gap:18px;font-size:.82rem;color:var(--gold-l)}
+.btn{background:transparent;border:1px solid var(--gold);color:var(--gold-l);font:600 .82rem var(--sans);padding:9px 16px;cursor:pointer}
+.btn:hover{background:rgba(217,163,91,.12)}
+.dept-body{padding:18px 26px 24px}
+.dept-body[hidden]{display:none}
+.group-label{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:14px 0 10px}
+.member{background:#141418;border:1px solid #2a292d;padding:12px 15px;font-size:.93rem}
+.member .sub{display:block;font-size:.78rem;color:var(--gold);margin-top:3px}
+
+.search{display:flex;gap:12px;align-items:center;margin:22px 0 8px;flex-wrap:wrap}
+.search input{flex:1;min-width:220px;background:#111216;border:1px solid var(--line);color:var(--text);padding:11px 14px;font:inherit}
+.search input:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.hint{color:var(--muted);font-size:.85rem}
+
+.dept-summary{display:grid;grid-template-columns:1fr auto;gap:20px;border:1px solid var(--line);background:var(--bg2);padding:24px 26px;margin-bottom:14px}
+.dept-summary .count{font-family:var(--serif);font-size:2.4rem;color:var(--gold);text-align:right;line-height:1}
+.dept-summary .count small{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.18em;color:var(--muted);margin-top:6px}
+.dept-summary p{color:var(--muted)}
+ul.facts{padding-left:18px}
+ul.facts li{margin:.55em 0}
+ul.facts b{color:var(--cream)}
+
+/* Protokoll */
+.golden{padding:60px 0}
+.golden .row{display:grid;grid-template-columns:90px 1fr;gap:20px}
+.golden .num{font-family:var(--serif);font-size:3.4rem;color:var(--red);line-height:1}
+.golden h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:8px 0 14px;font-weight:400}
+.rules{padding:40px 0 20px}
+.rule-item{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.rule-item .num{font-family:var(--serif);font-size:1.5rem;color:var(--gold)}
+.rule-item h3{font-size:1.9rem;font-weight:400;margin-bottom:8px}
+.rule-item p{color:var(--muted);font-size:.93rem}
+.warn{border-left:3px solid #e08a5f;background:#3a1a1e;padding:16px 20px;margin:30px 0 50px;font-size:.92rem}
+.warn b{color:var(--cream)}
+
+/* Aushänge */
+.news{border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--bg2);padding:20px 24px;margin-bottom:14px}
+.news time{font-size:.75rem;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.news h3{margin:4px 0 6px}
+.news p{color:var(--muted);white-space:pre-line;margin:0}
+
+.subunits{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px}
+.subunit{background:var(--bg2);border:1px solid var(--line);padding:16px 18px}
+.subunit .n{font-family:var(--serif);color:var(--gold);font-size:1.2rem;margin-right:8px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:20px}
+.step{background:var(--bg2);border:1px solid var(--line);padding:24px}
+.step h3{margin:8px 0 10px}
+.step p{color:var(--muted);font-size:.93rem}
+
+footer{padding:26px 0 30px;font-size:.72rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer .eyebrow{font-size:.62rem}
+.status{font-size:.72rem;color:var(--muted)}
+.status.warnstate{color:#e08a5f}
+.empty{color:var(--muted);font-style:italic}
+
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .home-hero .wrap,.two,.pillars{grid-template-columns:1fr}
+  .palace{max-width:360px;margin:0 auto}
+  .oath,.golden .row,.rule-item{grid-template-columns:1fr;gap:10px}
+  .hero .kanji{font-size:10rem}
+  .dept-summary{grid-template-columns:1fr}
+  .dept-summary .count{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div>
+      <div class="brand-name" data-set="Titel">Palastdivision</div>
+      <div class="brand-sub" data-set="Dorf">Konohagakure · Im Dienst des Hokage</div>
+    </div>
+    <nav class="tabs" aria-label="Bereiche">
+      <button type="button" data-page="start">Startseite</button>
+      <button type="button" data-page="abteilungen">Abteilungen</button>
+      <button type="button" data-page="nachrichtenamt">Nachrichtenamt</button>
+      <button type="button" data-page="roster">Roster</button>
+      <button type="button" data-page="protokoll">Palastprotokoll</button>
+      <button type="button" data-page="aushaenge">Aushänge</button>
+      <button type="button" data-page="rekrutierung">Rekrutierung</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ STARTSEITE ============ -->
+<section class="page" id="page-start">
+  <div class="hero home-hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow" data-set="Dorf">Konohagakure · Im Dienst des Hokage</div>
+        <h1 style="margin-top:14px" data-set="Titel">Palastdivision</h1>
+        <div class="tag" data-set="Untertitel">Die Bastion des Feuerscheins</div>
+        <div class="rule"></div>
+        <p class="lead">Höchste Disziplin. Bedingungslose Loyalität.<br>Der Schutz des Hokage und die geordnete Verwaltung seines Palastes.</p>
+        <blockquote class="motto">Wachsam im Schatten der Hallen,<br>unnachgiebig im Schutz des Feuers.</blockquote>
+      </div>
+      <div class="palace" aria-hidden="true">
+        <svg viewBox="0 0 400 330" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="200" cy="150" r="120" fill="#a8323e"/>
+          <circle cx="200" cy="150" r="138" fill="none" stroke="#d9a35b" stroke-opacity=".35"/>
+          <g fill="#d9a35b"><path d="M70 120l4 8-4 8-4-8z"/><path d="M330 90l4 8-4 8-4-8z"/><path d="M345 200l3 6-3 6-3-6z"/></g>
+          <rect x="196" y="22" width="8" height="22" fill="#d9a35b"/>
+          <path d="M150 58h100l22 18H128z" fill="#2a1a1e" stroke="#d9a35b" stroke-width="1.5"/>
+          <path d="M140 76h120l14 12H126z" fill="#2a1a1e" stroke="#d9a35b" stroke-width="1.5"/>
+          <rect x="158" y="88" width="84" height="50" fill="#c8404c"/>
+          <circle cx="200" cy="113" r="17" fill="#ecc98e"/>
+          <text x="200" y="121" text-anchor="middle" font-size="22" font-family="serif" fill="#7a1f2b">火</text>
+          <path d="M110 138h180l26 18H84z" fill="#2a1a1e" stroke="#d9a35b" stroke-width="1.5"/>
+          <rect x="120" y="156" width="160" height="96" fill="#b8343f"/>
+          <g fill="#8e2531"><rect x="132" y="156" width="10" height="96"/><rect x="258" y="156" width="10" height="96"/></g>
+          <path d="M175 252v-52a25 25 0 0 1 50 0v52z" fill="#2a1a1e" stroke="#d9a35b" stroke-width="2"/>
+          <line x1="200" y1="176" x2="200" y2="252" stroke="#d9a35b" stroke-width="1.2"/>
+          <path d="M60 186l30-22 30 22z" fill="#2a1a1e" stroke="#d9a35b" stroke-width="1.5"/>
+          <rect x="66" y="186" width="48" height="66" fill="#241619" stroke="#d9a35b" stroke-width="1"/>
+          <g fill="#ecc98e"><rect x="78" y="204" width="8" height="16"/><rect x="94" y="204" width="8" height="16"/><rect x="298" y="204" width="8" height="16"/><rect x="314" y="204" width="8" height="16"/></g>
+          <path d="M280 186l30-22 30 22z" fill="#2a1a1e" stroke="#d9a35b" stroke-width="1.5"/>
+          <rect x="286" y="186" width="48" height="66" fill="#241619" stroke="#d9a35b" stroke-width="1"/>
+          <g fill="#ecc98e"><rect x="298" y="204" width="8" height="16"/><rect x="314" y="204" width="8" height="16"/></g>
+          <path d="M165 252h70l12 12H153z" fill="#c9965a"/>
+          <rect x="40" y="264" width="320" height="10" fill="#1a1215"/>
+          <line x1="110" y1="292" x2="290" y2="292" stroke="#d9a35b" stroke-opacity=".5"/>
+          <path d="M200 286l6 6-6 6-6-6z" fill="#d9a35b"/>
+        </svg>
+        <div class="cap">DER PALAST. DAS DORF. UNSER EID.</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="two">
+        <div>
+          <div class="eyebrow">Unser Auftrag</div>
+          <h2 style="margin-top:12px">Wo das Feuer ruht,<br>halten wir Wache.</h2>
+        </div>
+        <p style="color:var(--muted)">Im Hokage Palast verbinden sich Führung, Koordination und Verteidigung. Mit dem Palastschutz, dem Nachrichtenamt Konohagakure und der Einheit Kurotaka schützen wir die Hallen, entlasten die Dorfführung und wahren die Ordnung des gesamten Dorfes.</p>
+      </div>
+      <p style="color:var(--muted);margin-top:26px">Die Palastdivision versteht sich als die strengste und zuverlässigste Division Konohagakures. Für Fehlverhalten, Respektlosigkeit, den Bruch der Schweigepflicht und das Missachten von Vorschriften gilt Nulltoleranz. Die Führung greift bei jedem Vergehen unverzüglich ein.</p>
+      <div class="eyebrow" style="margin-top:34px">Die vier Säulen der Division</div>
+      <div class="pillars">
+        <div class="pillar"><em>I / Haltung</em><h3>Respekt</h3><p>Ehrerbietung gegenüber dem Hokage, Achtung vor den Kameraden und den Bürgern sowie Treue zu den Gesetzen des Dorfes.</p></div>
+        <div class="pillar"><em>II / Fähigkeit</em><h3>Können</h3><p>Verlässliche Shinobi-Fähigkeiten, klare Urteilskraft und sorgfältige Arbeit, im Schutz wie in der Verwaltung des Palastes.</p></div>
+        <div class="pillar"><em>III / Hingabe</em><h3>Leidenschaft</h3><p>Aufrichtige Verbundenheit mit Konohagakure und der Wille, die eigene Kraft ganz in den Dienst des Dorfes zu stellen.</p></div>
+        <div class="pillar"><em>IV / Treue</em><h3>Loyalität</h3><p>Unerschütterliche Treue zum Hokage und zu Konohagakure. Der Schutz der Dorfführung und das Wohl des Dorfes stehen über persönlichen Vorteilen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="paper">
+    <div class="wrap oath">
+      <div class="seal">火</div>
+      <div>
+        <div class="eyebrow">Vor versammelter Führung</div>
+        <h2 style="margin:8px 0 16px">Der Loyalitätseid</h2>
+        <p>„Vor der Führung der Palastdivision und im Namen Konohagakures schwöre ich dem Hokage meine unerschütterliche Loyalität.</p>
+        <p>Ich werde seine Person schützen, die Hallen seines Palastes bewachen, vertrauliche Akten und Geheimnisse wahren und meinen Dienst zum Wohle des gesamten Dorfes erfüllen. Das Wohl Konohagakures und die Sicherheit der Dorfführung stelle ich über meinen persönlichen Vorteil.</p>
+        <p>Ich begegne meinen Kameraden mit Respekt, erfülle meinen Dienst mit Können und bewahre strengste Verschwiegenheit über alle Vorgänge. Eigene Fehler werde ich ehrlich melden, Verantwortung übernehmen und die Führung um Unterstützung bitten.</p>
+        <p>Solange ich das Zeichen dieser Division trage, bleibe ich wachsam, wahrhaftig und treu.“</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow">Leitung der Palastdivision</div>
+      <div class="cmd-cards" id="home-cmd"></div>
+      <div class="lead-cards" id="home-leads"></div>
+      <div class="two" style="margin-top:10px">
+        <div>
+          <div class="eyebrow">Aktuelle Aushänge</div>
+          <div id="home-news" style="margin-top:14px"></div>
+        </div>
+        <div>
+          <div class="eyebrow">Auf einen Blick</div>
+          <div id="home-stats" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ ABTEILUNGEN ============ -->
+<section class="page" id="page-abteilungen">
+  <div class="hero"><div class="kanji">火</div><div class="wrap">
+    <div class="eyebrow" id="dept-eyebrow">Die Abteilungen der Palastdivision</div>
+    <h1 style="margin-top:12px">Drei Abteilungen. Ein gemeinsamer Eid.</h1>
+    <p class="lead" id="dept-lead">Der Palastschutz, das Nachrichtenamt Konohagakure und die Einheit Kurotaka bilden gemeinsam die Palastdivision.</p>
+  </div></div>
+  <section class="block"><div class="wrap">
+    <div class="eyebrow">Dienst und Entwicklung</div>
+    <h2 style="margin:12px 0 10px">Präsenz zeigen. Verantwortung übernehmen.</h2>
+    <ul class="facts">
+      <li><b>Gezielte Auswahl:</b> Neue Mitglieder werden nicht beliebig aufgenommen, sondern nach Prüfung von Zuverlässigkeit, Loyalität und Diskretion gezielt berufen.</li>
+      <li><b>Abteilungswechsel:</b> Eine Versetzung ist nur nach Absprache mit der Divisionsleitung und den jeweiligen Abteilungsleitern möglich.</li>
+      <li><b>Präsenz und Dienstbereitschaft:</b> Verlässliche Anwesenheit im Palast, an den Arbeitsplätzen des Anmelderaums sowie bei Sicherungsaufgaben gewährleistet den reibungslosen Ablauf für den Hokage.</li>
+    </ul>
+  </div></section>
+  <section class="block"><div class="wrap" id="dept-summaries"></div></section>
+</section>
+
+<!-- ============ NACHRICHTENAMT ============ -->
+<section class="page" id="page-nachrichtenamt">
+  <div class="hero"><div class="kanji">報</div><div class="wrap">
+    <div class="eyebrow">Eigenständige Abteilung innerhalb der Palastdivision</div>
+    <h1 style="margin-top:12px">Nachrichtenamt Konohagakure</h1>
+    <p class="lead">Direkt der Dorfführung unterstellt. Hervorgegangen aus der Umstrukturierung innerhalb der Palastdivision vereint das Nachrichtenamt spezialisierte Unterabteilungen als zentrale Anlaufstelle für ganz Konohagakure.</p>
+  </div></div>
+  <section class="block"><div class="wrap">
+    <div class="eyebrow">Leitbild</div>
+    <h2 style="margin:12px 0 14px">Ein Amt für das gesamte Dorf.</h2>
+    <blockquote class="motto" style="font-size:1.15rem">„Informieren, ordnen, unterstützen, zum Wohle des gesamten Dorfes.“</blockquote>
+    <div class="eyebrow" style="margin-top:40px">Die Unterabteilungen</div>
+    <div class="subunits" id="na-subunits"></div>
+  </div></section>
+  <section class="block"><div class="wrap" id="na-roster"></div></section>
+</section>
+
+<!-- ============ ROSTER ============ -->
+<section class="page" id="page-roster">
+  <section class="block" style="padding-top:48px"><div class="wrap">
+    <div class="eyebrow" id="roster-eyebrow">Palastdivision · Konohagakure</div>
+    <h1 style="margin-top:10px">Gesamtstruktur und Mitglieder</h1>
+    <div class="search">
+      <input type="search" id="roster-search" placeholder="Mitglied suchen …" aria-label="Mitglied suchen">
+      <span class="hint">Klicke auf „Team anzeigen“, um Abteilungen ein- oder auszublenden.</span>
+    </div>
+    <div class="eyebrow" style="margin-top:26px">Leitung der Palastdivision</div>
+    <div class="cmd-cards" id="roster-cmd"></div>
+    <div class="lead-cards" id="roster-leads"></div>
+    <div id="roster-depts"></div>
+  </div></section>
+</section>
+
+<!-- ============ PROTOKOLL ============ -->
+<section class="page" id="page-protokoll">
+  <div class="hero"><div class="kanji">律</div><div class="wrap">
+    <div class="eyebrow">Allgemeine Regeln der Palastdivision</div>
+    <h1 style="margin-top:12px">Das Palastprotokoll</h1>
+    <p class="lead">Für alle Shinobi, Diplomaten und Bürger im und vor dem Hokage Palast gelten die folgenden allgemeinen Verhaltensregeln.</p>
+  </div></div>
+  <div class="paper"><div class="wrap golden" id="proto-golden"></div></div>
+  <div class="wrap">
+    <div class="rules" id="proto-rules"></div>
+    <div class="warn"><b>Disziplin ohne Ausnahme.</b><br>Fehlverhalten, Respektlosigkeit und Verstöße gegen die Schweigepflicht werden unverzüglich durch die Führung geahndet. Bei Bruch der Vertraulichkeit erfolgt der sofortige Ausschluss und die Übergabe an Justiz oder Palastführung.</div>
+  </div>
+</section>
+
+<!-- ============ AUSHÄNGE ============ -->
+<section class="page" id="page-aushaenge">
+  <div class="hero"><div class="kanji">告</div><div class="wrap">
+    <div class="eyebrow">Neuigkeiten aus dem Palast</div>
+    <h1 style="margin-top:12px">Aushänge</h1>
+    <p class="lead">Bekanntmachungen, Beförderungen und Neuigkeiten der Palastdivision.</p>
+  </div></div>
+  <section class="block"><div class="wrap" id="news-list"></div></section>
+</section>
+
+<!-- ============ REKRUTIERUNG ============ -->
+<section class="page" id="page-rekrutierung">
+  <div class="hero"><div class="kanji">火</div><div class="wrap">
+    <div class="eyebrow">Berufung und Berichtswesen</div>
+    <h1 style="margin-top:12px">Trage den Willen des Feuers.</h1>
+    <p class="lead">Die Palastdivision und das Nachrichtenamt Konohagakure setzen auf handverlesene Shinobi, die Haltung bewahren, strengste Diskretion leben und ihren Dienst gewissenhaft dokumentieren.</p>
+  </div></div>
+  <section class="block"><div class="wrap">
+    <div class="eyebrow">So wirst du Teil der Division</div>
+    <h2 style="margin-top:12px">Nicht die Bewerbung, sondern das Vertrauen entscheidet.</h2>
+    <div class="steps">
+      <div class="step"><div class="eyebrow">01 / Der Weg hinein</div><h3>Berufung und Empfehlung</h3><p>Es gibt keine offene Bewerbung. Wer durch Zuverlässigkeit, Loyalität und Diskretion auffällt, wird von der Führung oder auf Empfehlung eines Mitglieds angesprochen und geprüft.</p></div>
+      <div class="step"><div class="eyebrow">02 / Verbindliche Voraussetzung</div><h3>Ein gepflegtes Berichtsheft</h3><p>Jedes Mitglied dokumentiert seinen Dienst sorgfältig. Ein vollständiges und ehrliches Berichtsheft ist Grundlage für Vertrauen, Beförderung und Verantwortung.</p></div>
+      <div class="step"><div class="eyebrow">03 / Im Dienst</div><h3>Haltung zeigen</h3><p>Präsenz im Palast, Respekt gegenüber Kameraden und Bürgern sowie strengste Verschwiegenheit: So beweist man sich in der Palastdivision.</p></div>
+    </div>
+    <p class="hint" style="margin-top:26px" id="discord-line"></p>
+  </div></section>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span class="eyebrow" id="foot-count">Palastdivision · Konohagakure</span>
+  <span class="status" id="data-status">Daten werden geladen …</span>
+  <span>Im Dienst des Hokage · Amtliche Ordnung des Hokage Palastes</span>
+</div></footer>
+
+<script>
+/* =====================================================================
+   HIER DIE GOOGLE-TABELLEN-ID EINTRAGEN (siehe ANLEITUNG.md)
+   Beispiel: const SHEET_ID = "1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789";
+   Leer lassen = die Seite nutzt die eingebauten Startdaten.
+   ===================================================================== */
+const SHEET_ID = "1uI4DX_pikRk3f-k3JZWHE9B--pUVXnxocYfRvMIDKQs";
+
+const TABS = ["Einstellungen","Mitglieder","Abteilungen","Unterabteilungen","Protokoll","Aushaenge"];
+const DEFAULT_CSV = {"Einstellungen":"Schluessel,Wert\nTitel,Palastdivision\nUntertitel,Die Bastion des Feuerscheins\nDorf,Konohagakure · Im Dienst des Hokage\nDiscord,\n","Mitglieder":"Abteilung,Gruppe,Name,Rolle,Notiz\nKommandant,Leitung,Name eintragen,Kommandant,Oberbefehl über die gesamte Palastdivision\nDivisionsleitung,Leitung,Kazuya Takahashi,Divisionsleiter,Gesamtleitung der Palastdivision und Amtsleitung des Nachrichtenamtes\nDivisionsleitung,Leitung,Itaro Akawa,Stellvertreter,Stellvertretende Gesamtleitung der Palastdivision und Koordination\nPalastschutz,Leitung,Shimu Hito,Abteilungsleiter,\nPalastschutz,Leitung,Tsuyo Tomoha,Stellv. Abteilungsleiter,\nPalastschutz,Ältere Mitglieder,Ashito Tsukigetsu,,\nPalastschutz,Ältere Mitglieder,Goro Matsuda,,\nPalastschutz,Ältere Mitglieder,Nayarumi Kugosaka,,Stellvertretung von Shimu Hito und Tsuyo Tomoha\nPalastschutz,Ältere Mitglieder,Renshiro Shizuki,,\nPalastschutz,Ältere Mitglieder,Saikiso Kajin,,\nPalastschutz,Ältere Mitglieder,Soma Ishikawa,,\nPalastschutz,Ältere Mitglieder,Soran Shiseiji,,\nPalastschutz,Ältere Mitglieder,Sora Tsukumo,,\nPalastschutz,Ältere Mitglieder,Tokisu Kajin,,\nPalastschutz,Neue Mitglieder,Hiroto Kagesawa,,\nPalastschutz,Neue Mitglieder,Hitoshi Januma,,\nPalastschutz,Neue Mitglieder,Ibuki Raikawa,,\nPalastschutz,Neue Mitglieder,Kado Yamahiko,,\nPalastschutz,Neue Mitglieder,Kyoumi Nara,,\nPalastschutz,Neue Mitglieder,Manase Okino,,\nPalastschutz,Neue Mitglieder,Mika Sato,,\nPalastschutz,Neue Mitglieder,Shiro Hinotori,,\nPalastschutz,Neue Mitglieder,Shiro Kisumi,,\nPalastschutz,Neue Mitglieder,Sora Kisaraki,,\nPalastschutz,Neue Mitglieder,Yokota Daigo,,\nNachrichtenamt Konohagakure,Leitung,Kazuya Takahashi,Abteilungsleiter und Amtsleitung,\nNachrichtenamt Konohagakure,Leitung,Tsuyo Tomoha,Stellvertretende Leitung,auch Stellvertreter im Palastschutz\nNachrichtenamt Konohagakure,Mitarbeiter,Hirofusa Yonekubo,,\nNachrichtenamt Konohagakure,Mitarbeiter,Takuya Takamura,,\nNachrichtenamt Konohagakure,Mitarbeiter,Yuto Koyama,,\nNachrichtenamt Konohagakure,Mitarbeiter,Kanato Usami,,\nNachrichtenamt Konohagakure,Mitarbeiter,Hito Kazuro,,\nNachrichtenamt Konohagakure,Zugeordnete Kräfte und Verbundmitglieder,Teshiro Ishikawa,,\nNachrichtenamt Konohagakure,Zugeordnete Kräfte und Verbundmitglieder,Hana Mori,,\nNachrichtenamt Konohagakure,Zugeordnete Kräfte und Verbundmitglieder,Keisuke Okamoto,,\nNachrichtenamt Konohagakure,Zugeordnete Kräfte und Verbundmitglieder,Fuyunari Takanobe,,\nNachrichtenamt Konohagakure,Zugeordnete Kräfte und Verbundmitglieder,Naomichi Genzaki,,\nNachrichtenamt Konohagakure,Zugeordnete Kräfte und Verbundmitglieder,Shiro Raikazan,,\nNachrichtenamt Konohagakure,Zugeordnete Kräfte und Verbundmitglieder,Masahiro Kurokawa,,\nNachrichtenamt Konohagakure,Zugeordnete Kräfte und Verbundmitglieder,Nando Asahino,,\nNachrichtenamt Konohagakure,Zugeordnete Kräfte und Verbundmitglieder,Pakiro Hattari,,wenig da zur Zeit\nKurotaka,Leitung,Yuno Okino,Kommandant,\nKurotaka,Leitung,Akira Shizuki,Abteilungsleitung,\nKurotaka,Leitung,Kembo Kazuka,Stellv. Abteilungsleiter,\nKurotaka,Mitglieder von Kurotaka,Izune Shizuki,Truppenführer,\nKurotaka,Mitglieder von Kurotaka,Endu Tanaka,Rekrut,\nKurotaka,Mitglieder von Kurotaka,Akio Yukimura,Anwärter,7 Monate · 01.12\n","Abteilungen":"Nr,Name,Beiname,Beschreibung\n01,Palastschutz,,\"Sicherung des Hokage Palastes, Ordnung am Zugang sowie Schutz der Hallen und des Wartebereichs. Der Palastschutz sorgt für reibungslose Abläufe rund um die Dorfführung.\"\n02,Nachrichtenamt Konohagakure,,\"Zentrale Anlaufstelle für ganz Konohagakure. Direkt der Dorfführung unterstellt, mit sieben spezialisierten Unterabteilungen für Verwaltung, Information, Boten, Aufklärung und Ausbildung.\"\n03,Kurotaka,黒鷹 · Schwarzer Falke,\"Die Spezialeinheit der Palastdivision unter eigenem Kommando. Kurotaka übernimmt besondere Einsätze zum Schutz des Hokage und des Dorfes.\"\n","Unterabteilungen":"Abteilung,Nr,Name\nNachrichtenamt Konohagakure,I,Verwaltung und Antragswesen\nNachrichtenamt Konohagakure,II,\"Information, Auskunft, Lageprüfung und Dorfregister\"\nNachrichtenamt Konohagakure,III,Garde und Unterstützungseinheit\nNachrichtenamt Konohagakure,IV,Boten und Übermittlungswesen\nNachrichtenamt Konohagakure,V,Spionage und Aufklärung\nNachrichtenamt Konohagakure,VI,Beförderungs- und Personalwesen\nNachrichtenamt Konohagakure,VII,Ausbildungs- und Lehrwesen\n","Protokoll":"Nr,Titel,Text\n01,\"„Niemand spricht, bevor der Hokage ihm das Wort erteilt hat.“\",\"Die ausdrückliche Erlaubnis des Hokage ist stets abzuwarten. Ungefragtes Hineinrufen oder Unterbrechen führt zum sofortigen Verweis aus dem Amtszimmer.\"\n02,Waffenruhe im Amtsbereich,\"Sämtliche mitgeführten Waffen sind beim Palastschutz an der Zugangskontrolle anzugeben, zu prüfen und sicher zu verwahren. Das unaufgeforderte Ziehen einer Waffe gilt als feindlicher Akt.\"\n03,Geordneter Einlass und Warteschlangen,\"Alle Besucher mit einem Anliegen warten auf der freien Fläche seitlich vor der Mauer in geordneten Reihen von rechts nach links. Der Palasteingang und der Bereich an der Glocke bleiben jederzeit frei, bis der Einlass in den Anmelderaum an die vier Plätze des Empfangstresens erfolgt.\"\n04,\"Körperhaltung, Respekt und Verschwiegenheit\",\"Vor dem Hokage ist eine aufrechte, ehrerbietige Haltung einzunehmen. Alles, was innerhalb der Mauern des Palastes besprochen wird, unterliegt den Geheimhaltungsstufen und strengster Schweigepflicht.\"\n","Aushaenge":"Datum,Titel,Text\n23.12.2026,Neue Webseite der Palastdivision,\"Die Übersicht der Palastdivision ist ab sofort hier zu finden. Mitglieder, Abteilungen und das Palastprotokoll werden laufend aktuell gehalten.\"\n"};
+
+/* ---------- Hilfsfunktionen ---------- */
+function parseCSV(text){
+  const rows=[];let row=[],f="",q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){ row.push(f); f=""; }
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(f); rows.push(row); row=[]; f=""; }
+    else f+=c;
+  }
+  if(f!==""||row.length){ row.push(f); rows.push(row); }
+  const clean=rows.filter(r=>r.some(v=>v.trim()!==""));
+  if(!clean.length) return [];
+  const head=clean[0].map(h=>h.trim());
+  return clean.slice(1).map(r=>{const o={};head.forEach((h,i)=>o[h]=(r[i]||"").trim());return o;});
+}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function nr(v){return /^\d+$/.test(v)?String(v).padStart(2,"0"):v;}
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+
+/* ---------- Daten laden ---------- */
+async function loadTab(name){
+  const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(name)}`;
+  const r=await fetch(url,{cache:"no-store"});
+  if(!r.ok) throw new Error(name+": HTTP "+r.status);
+  const t=await r.text();
+  if(/^\s*</.test(t)) throw new Error(name+": keine Freigabe");
+  return parseCSV(t);
+}
+async function loadAll(){
+  const data={};
+  for(const t of TABS) data[t]=parseCSV(DEFAULT_CSV[t]||"");
+  if(!SHEET_ID) return {data,source:"start"};
+  const results=await Promise.allSettled(TABS.map(loadTab));
+  let ok=0;
+  results.forEach((res,i)=>{ if(res.status==="fulfilled"){ data[TABS[i]]=res.value; ok++; } });
+  return {data,source: ok===TABS.length?"sheet":(ok?"partial":"failed")};
+}
+
+/* ---------- Aufbereiten ---------- */
+function model(d){
+  const settings={};
+  d.Einstellungen.forEach(r=>{ if(r.Schluessel) settings[r.Schluessel]=r.Wert; });
+  const depts=d.Abteilungen.filter(a=>a.Name).map(a=>({nr:nr(a.Nr),name:a.Name,beiname:a.Beiname,text:a.Beschreibung,lead:[],groups:new Map(),names:new Set()}));
+  const byName=new Map(depts.map(x=>[x.name,x]));
+  const top=[],cmd=[];
+  d.Mitglieder.filter(m=>m.Name).forEach(m=>{
+    const p={name:m.Name,role:m.Rolle||"",note:m.Notiz||""};
+    const isLead=norm(m.Gruppe)==="leitung";
+    if(norm(m.Abteilung)==="kommandant"||norm(m.Abteilung)==="kommandantur"){ cmd.push(p); return; }
+    if(norm(m.Abteilung)==="divisionsleitung"){ top.push(p); return; }
+    let dep=byName.get(m.Abteilung);
+    if(!dep){ dep={nr:"",name:m.Abteilung||"Ohne Abteilung",beiname:"",text:"",lead:[],groups:new Map(),names:new Set()}; depts.push(dep); byName.set(dep.name,dep); }
+    dep.names.add(p.name);
+    if(isLead) dep.lead.push(p);
+    else { const g=m.Gruppe||"Mitglieder"; if(!dep.groups.has(g)) dep.groups.set(g,[]); dep.groups.get(g).push(p); }
+  });
+  const all=new Set([...cmd,...top].map(p=>p.name));
+  depts.forEach(x=>x.names.forEach(n=>all.add(n)));
+  return {settings,cmd,top,depts,total:all.size,subs:d.Unterabteilungen.filter(s=>s.Name),rules:d.Protokoll.filter(r=>r.Titel),news:d.Aushaenge.filter(n=>n.Titel)};
+}
+
+/* ---------- Darstellung ---------- */
+function leadCard(p){
+  const c=el("div","lead-card");
+  c.append(el("div","eyebrow",p.role||"Leitung"),el("h3",null,p.name));
+  if(p.note) c.append(el("p",null,p.note));
+  return c;
+}
+function cmdCard(p){
+  const c=el("div","lead-card cmd-card");
+  c.append(el("div","eyebrow",p.role||"Kommandant"),el("h3",null,p.name));
+  if(p.note) c.append(el("p",null,p.note));
+  return c;
+}
+function memberCard(p){
+  const c=el("div","member",p.name);
+  const sub=[p.role,p.note].filter(Boolean).join(" · ");
+  if(sub) c.append(el("span","sub",sub));
+  c.dataset.search=norm(p.name+" "+sub);
+  return c;
+}
+function deptBlock(dep,{collapsible=true,open=true}={}){
+  const box=el("div","dept");
+  const head=el("div","dept-head");
+  head.append(el("div","dept-nr",dep.nr));
+  const title=el("div","dept-title");
+  title.append(el("h3",null,dep.name+(dep.beiname?` (${dep.beiname})`:"")));
+  const badges=el("div","badges");
+  dep.lead.forEach(p=>{const b=el("div","badge");b.append(el("small",null,p.role||"Leitung"),el("b",null,p.name));badges.append(b);});
+  title.append(badges);head.append(title);
+  const meta=el("div","dept-meta");
+  const subCount=window.__subs.filter(s=>s.Abteilung===dep.name).length;
+  meta.append(el("span",null,dep.names.size+" Mitglieder"+(subCount?` · ${subCount} Unterabteilungen`:"")));
+  const body=el("div","dept-body");
+  if(collapsible){
+    const btn=el("button","btn",open?"Team ausblenden ▴":"Team anzeigen ▾");
+    btn.type="button";btn.setAttribute("aria-expanded",open);
+    btn.onclick=()=>{const o=body.hidden;body.hidden=!o;btn.textContent=o?"Team ausblenden ▴":"Team anzeigen ▾";btn.setAttribute("aria-expanded",o);};
+    meta.append(btn);
+  }
+  head.append(meta);box.append(head);
+  let any=false;
+  dep.groups.forEach((list,g)=>{
+    any=true;
+    const grp=el("div","group");
+    grp.append(el("div","group-label",g));
+    const cards=el("div","cards");list.forEach(p=>cards.append(memberCard(p)));
+    grp.append(cards);body.append(grp);
+  });
+  // Notizen der Leitung (z. B. "auch Stellvertreter im Palastschutz")
+  const leadNotes=dep.lead.filter(p=>p.note);
+  if(leadNotes.length){
+    const grp=el("div","group");grp.append(el("div","group-label","Hinweise zur Leitung"));
+    const cards=el("div","cards");leadNotes.forEach(p=>cards.append(memberCard(p)));grp.append(cards);body.append(grp);any=true;
+  }
+  if(!any) body.append(el("p","empty","Noch keine weiteren Mitglieder eingetragen."));
+  body.hidden=!open;
+  box.append(body);
+  return box;
+}
+
+function render(m){
+  window.__subs=m.subs;
+  // Einstellungen
+  document.querySelectorAll("[data-set]").forEach(n=>{const v=m.settings[n.dataset.set];if(v)n.textContent=v;});
+  if(m.settings.Titel) document.title=m.settings.Titel+" | Zenkai";
+  const disc=m.settings.Discord;
+  const dl=document.getElementById("discord-line");dl.textContent="";
+  if(disc&&/^https:\/\//.test(disc)){dl.append("Fragen? Melde dich im ");const a=el("a",null,"Discord");a.href=disc;a.target="_blank";a.rel="noopener";dl.append(a);dl.append(".");}
+
+  const deptNames=m.depts.map(d=>d.name);
+  document.getElementById("foot-count").textContent=`Palastdivision · Konohagakure · insgesamt ${m.total} Mitglieder`;
+  document.getElementById("roster-eyebrow").textContent=`Palastdivision · Konohagakure · insgesamt ${m.total} Mitglieder`;
+
+  // Leitung
+  ["home-cmd","roster-cmd"].forEach(id=>{const c=document.getElementById(id);c.replaceChildren(...m.cmd.map(cmdCard));});
+  ["home-leads","roster-leads"].forEach(id=>{const c=document.getElementById(id);c.replaceChildren(...m.top.map(leadCard));});
+
+  // Startseite: News + Statistik
+  const hn=document.getElementById("home-news");hn.replaceChildren();
+  if(!m.news.length) hn.append(el("p","empty","Derzeit keine Aushänge."));
+  m.news.slice(0,2).forEach(n=>hn.append(newsCard(n)));
+  const hs=document.getElementById("home-stats");hs.replaceChildren();
+  const tot=el("div","dept-summary");const tl=el("div");tl.append(el("h3",null,"Palastdivision gesamt"),el("p",null,deptNames.length+" Abteilungen"));
+  const tc=el("div","count",String(m.total));tc.append(el("small",null,"MITGLIEDER"));tot.append(tl,tc);hs.append(tot);
+  m.depts.forEach(d=>{const r=el("div","member",d.name);r.append(el("span","sub",d.names.size+" Mitglieder"));r.style.marginBottom="8px";r.style.cursor="pointer";r.onclick=()=>show("roster");hs.append(r);});
+
+  // Abteilungen
+  document.getElementById("dept-eyebrow").textContent=`Die ${deptNames.length} Abteilungen der Palastdivision`;
+  const ds=document.getElementById("dept-summaries");ds.replaceChildren();
+  m.depts.forEach(d=>{
+    const s=el("div","dept-summary");const l=el("div");
+    l.append(el("div","eyebrow",(d.nr?d.nr+" · ":"")+"Abteilung"),el("h3",null,d.name+(d.beiname?` (${d.beiname})`:"")));
+    if(d.lead.length) l.append(el("p",null,"Leitung: "+d.lead.map(p=>`${p.name} (${p.role||"Leitung"})`).join(", ")));
+    if(d.text) l.append(el("p",null,d.text));
+    const c=el("div","count",String(d.names.size));c.append(el("small",null,"MITGLIEDER"));
+    s.append(l,c);ds.append(s);
+  });
+
+  // Nachrichtenamt
+  const na=m.depts.find(d=>norm(d.name).includes("nachrichtenamt"));
+  const su=document.getElementById("na-subunits");su.replaceChildren();
+  m.subs.filter(s=>!na||s.Abteilung===na.name).forEach(s=>{const b=el("div","subunit");b.append(el("span","n",s.Nr),document.createTextNode(s.Name));su.append(b);});
+  if(!su.children.length) su.append(el("p","empty","Keine Unterabteilungen eingetragen."));
+  const nr_=document.getElementById("na-roster");nr_.replaceChildren();
+  if(na){nr_.append(el("div","eyebrow","Besetzung"));const h=el("h2",null,"Wer im Nachrichtenamt dient");h.style.margin="10px 0 18px";nr_.append(h,deptBlock(na,{collapsible:false}));}
+
+  // Roster
+  const rd=document.getElementById("roster-depts");rd.replaceChildren(...m.depts.map(d=>deptBlock(d)));
+
+  // Protokoll
+  const g=document.getElementById("proto-golden"),pr=document.getElementById("proto-rules");g.replaceChildren();pr.replaceChildren();
+  m.rules.forEach((r,i)=>{
+    if(i===0){const row=el("div","row");row.append(el("div","num",nr(r.Nr)||"01"));const c=el("div");c.append(el("div","eyebrow","Die allgemeine goldene Regel"),el("h2",null,r.Titel),el("p",null,r.Text));row.append(c);g.append(row);}
+    else{const it=el("div","rule-item");it.append(el("div","num",nr(r.Nr)));const c=el("div");c.append(el("h3",null,r.Titel),el("p",null,r.Text));it.append(c);pr.append(it);}
+  });
+  if(!m.rules.length) g.append(el("p","empty","Noch keine Regeln eingetragen."));
+
+  // Aushänge
+  const nl=document.getElementById("news-list");nl.replaceChildren();
+  if(!m.news.length) nl.append(el("p","empty","Derzeit keine Aushänge."));
+  m.news.forEach(n=>nl.append(newsCard(n)));
+
+  applySearch();
+}
+function newsCard(n){const c=el("article","news");if(n.Datum)c.append(el("time",null,n.Datum));c.append(el("h3",null,n.Titel));if(n.Text)c.append(el("p",null,n.Text));return c;}
+
+/* ---------- Suche im Roster ---------- */
+function applySearch(){
+  const q=norm(document.getElementById("roster-search").value.trim());
+  document.querySelectorAll("#roster-depts .dept").forEach(dep=>{
+    let hits=0;
+    dep.querySelectorAll(".member").forEach(c=>{const h=!q||c.dataset.search.includes(q);c.style.display=h?"":"none";if(h)hits++;});
+    dep.querySelectorAll(".group").forEach(gr=>{gr.style.display=[...gr.querySelectorAll(".member")].some(c=>c.style.display!=="none")?"":"none";});
+    const leadHit=q&&norm(dep.querySelector(".badges").textContent).includes(q);
+    dep.style.display=(!q||hits||leadHit)?"":"none";
+    if(q&&hits){const body=dep.querySelector(".dept-body");if(body.hidden)dep.querySelector(".btn").click();}
+  });
+}
+document.getElementById("roster-search").addEventListener("input",applySearch);
+
+/* ---------- Navigation ---------- */
+const PAGES=["start","abteilungen","nachrichtenamt","roster","protokoll","aushaenge","rekrutierung"];
+/* Navigation ohne Seitenwechsel: funktioniert auch eingebettet in Google Sites */
+function show(id){
+  const page=PAGES.includes(id)?id:"start";
+  PAGES.forEach(p=>document.getElementById("page-"+p).classList.toggle("active",p===page));
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  window.scrollTo(0,0);
+  try{ if(location.protocol.indexOf("http")===0 && !/atari|googleusercontent/.test(location.host)) history.replaceState(null,"","#"+page); }catch(e){}
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-page]");
+  if(!b) return;
+  e.preventDefault();
+  show(b.dataset.page);
+});
+// Klickbare Elemente, die per Skript zur Seite springen (z. B. Abteilungen auf der Startseite)
+window.go=show;
+let initial="start";
+try{ initial=(location.hash||"#start").slice(1); }catch(e){}
+show(initial);
+
+/* ---------- Start ---------- */
+(async()=>{
+  const st=document.getElementById("data-status");
+  try{
+    const {data,source}=await loadAll();
+    render(model(data));
+    const now=new Date().toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"});
+    if(source==="sheet") st.textContent="Live aus der Tabelle · geladen "+now;
+    else if(source==="start") st.textContent="Startdaten (noch keine Tabelle verbunden)";
+    else { st.textContent=source==="partial"?"Tabelle teilweise geladen, Rest aus Startdaten":"Tabelle nicht erreichbar, zeige Startdaten"; st.classList.add("warnstate"); }
+  }catch(e){ st.textContent="Fehler beim Laden: "+e.message; st.classList.add("warnstate"); }
+})();
+</script>
+</body>
+</html>
