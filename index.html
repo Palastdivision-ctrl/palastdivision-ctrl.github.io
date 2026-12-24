@@ -493,7 +493,7 @@ function deptBlock(dep,{collapsible=true,open=true}={}){
   title.append(badges);head.append(title);
   const meta=el("div","dept-meta");
   const subCount=window.__subs.filter(s=>s.Abteilung===dep.name).length;
-  meta.append(el("span",null,dep.names.size+" Mitglieder"+(subCount?` · ${subCount} Unterabteilungen`:"")));
+  meta.append(el("span",null,dep.names.size+" Mitglieder"));
   const body=el("div","dept-body");
   if(collapsible){
     const btn=el("button","btn",open?"Team ausblenden ▴":"Team anzeigen ▾");
